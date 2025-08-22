@@ -1,0 +1,32 @@
+
+const express = require('express');
+const passport = require('passport');
+const {
+    createUser,
+    loginUser,
+    logout,
+    setForgotPassToken,
+    forgotpass,
+    updateProfile,
+    createHospital,
+    checkAuthStatus
+} = require('../control/auth');
+const { isAuth } = require('../common/common');
+
+const router = express.Router();
+
+router
+    .post('/login', passport.authenticate('local'), loginUser)
+    .post('/register', createUser)
+    .post('/hospitalreg', createHospital)
+    .get('/logout', logout)
+    .get('/check', isAuth, checkAuthStatus)
+    .get('/google', passport.authenticate('google', { scope: ["profile", "email"] }))
+    .get('/google/callback', passport.authenticate("google"), (req, res) => {
+        res.redirect('http://localhost:5173/dashboard');
+    })
+    .post('/reset-request', setForgotPassToken)
+    .post('/password-reset', forgotpass)
+    .patch('/profileupdate', isAuth, updateProfile);
+
+exports.router = router;

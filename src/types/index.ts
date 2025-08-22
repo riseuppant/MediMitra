@@ -1,0 +1,176 @@
+export interface User {
+  name: string;
+  email: string;
+  phone?: string;
+  preferredLanguage: string;
+  avatar?: string;
+  password?:string;
+  dob?:string,
+  pincode?:number,
+  emergencyContact?: {
+    name?: string;
+    phone?: string;
+    relationship?: string;
+  };
+  medicalHistory?: {
+    pastIllnesses?: string[];
+    ongoingConditions?: string[];
+    allergies?: string[];
+    currentMedications?: string[];
+  };
+  bodyMeasurements?: {
+    height?: string;
+    weight?: string;
+    bmi?: string;
+  };
+  age?: string;
+  gender?: string;
+  role?: string;
+  weeklyLogs?: {
+    weight?: string;
+    waistCircumference?: string;
+    sleepHours?: string;
+    restingHeartRate?: string;
+    bloodPressure?: {
+      systolic?: string,
+      diastolic?: string
+    }
+    waterIntake?: string,
+    energyLevel?: string,
+    appetiteChanges?: string,
+    symptoms?: string[],
+    exerciseFrequency?: string,
+    conditionSpecific?: {
+      bloodSugar?: string;
+      painScore?: string;
+    }
+    lastUpdated?: Date;
+  }
+}
+export interface ProfileData {
+  name: string;
+  age: string;
+  gender: string;
+  phone: string;
+  email: string;
+  emergencyContact: {
+    name: string;
+    phone: string;
+    relationship: string;
+  };
+  medicalHistory: {
+    pastIllnesses: string[];
+    ongoingConditions: string[];
+    allergies: string[];
+    currentMedications: string[];
+  };
+  bodyMeasurements: {
+    height: string;
+    weight: string;
+    bmi: string;
+  };
+}
+
+export interface UserQuery{
+  role: string | null,
+  email: string,
+  password: string
+}
+
+export interface Appointment {
+  id: string;
+  doctorName: string;
+  department: string;
+  date: string;
+  time: string;
+  type: 'physical' | 'video';
+  status: 'upcoming' | 'completed' | 'cancelled';
+}
+
+export interface Doctor {
+  id: string;
+  name: string;
+  department: string;
+  specialization: string;
+  rating: number;
+  experience: number;
+  availableSlots: string[];
+  consultationFee: number;
+  image: string;
+}
+
+export interface Report {
+  id: string;
+  title: string;
+  date: string;
+  type: string;
+  fileUrl: string;
+  description: string;
+}
+
+export interface Medicine {
+  id: string;
+  name: string;
+  dosage: string;
+  frequency: string;
+  times: string[];
+  taken: boolean[];
+  prescribedBy: string;
+  startDate: string;
+  endDate: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  text: string;
+  sender: 'user' | 'assistant';
+  timestamp: Date;
+  language: string;
+  isVoice?: boolean;
+}
+
+export interface Language {
+  code: string;
+  name: string;
+  nativeName: string;
+  flag: string;
+}
+
+export interface Hospital {
+  role: string;
+  hospital?: {
+    id?: string;
+    name?: string;
+    address?: string;
+    govId?: string;
+    type?: string;
+    coordinates?: {
+      lat?: number;
+      long?: number;
+    };
+    state?: string;
+    district?: string;
+  };
+  admin?: {
+    name?: string;
+    email?: string;
+    phone?: string;
+    password?: string;
+  };
+  departments?: string[];
+  emergency_contact?: string;
+  visiting_hours?: {
+    start?: string;
+    end?: string;
+  };
+}
+
+export interface HospitalFound {
+  _id: string;
+  lat: number;
+  long: number;
+  hospital_name: string;
+  address: string;
+  state: string;
+  district: string;
+}
